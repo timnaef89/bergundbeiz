@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="de">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Berg und Beiz Karte</title>
+    <meta
+      name="description"
+      content="Interaktive Berg-und-Beiz-Karte mit Filtern, Clustering und artikelbasierten Teasern."
+    />
+
+    <link rel="preconnect" href="https://unpkg.com" />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.css"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet.markercluster@1.5.3/dist/MarkerCluster.Default.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <div class="app-shell">
+      <header class="filter-bar" aria-label="Filterbereich">
+        <form class="filters" id="filterForm" autocomplete="off">
+          <label class="filter-field" for="filterCategory">
+            <span>Kategorie</span>
+            <select id="filterCategory" name="category" disabled>
+              <option value="">Alle</option>
+            </select>
+          </label>
+
+          <label class="filter-field" for="filterDuration">
+            <span>Dauer</span>
+            <select id="filterDuration" name="duration" disabled>
+              <option value="">Alle</option>
+            </select>
+          </label>
+
+          <label class="filter-field" for="filterDifficulty">
+            <span>Schwierigkeitsgrad</span>
+            <select id="filterDifficulty" name="difficulty" disabled>
+              <option value="">Alle</option>
+            </select>
+          </label>
+
+          <label class="filter-field" for="filterRegion">
+            <span>Region</span>
+            <select id="filterRegion" name="region" disabled>
+              <option value="">Alle</option>
+            </select>
+          </label>
+
+          <button id="resetFilters" class="filter-reset" type="button" disabled>
+            Filter zurücksetzen
+          </button>
+        </form>
+      </header>
+
+      <main class="map-shell">
+        <div id="map" aria-label="Interaktive Berg-und-Beiz-Karte"></div>
+
+        <div
+          id="loadingState"
+          class="status-message status-message--loading"
+          role="status"
+          aria-live="polite"
+        >
+          Daten werden geladen …
+        </div>
+
+        <div
+          id="errorState"
+          class="status-message status-message--error hidden"
+          role="alert"
+          aria-live="assertive"
+        ></div>
+
+        <div
+          id="emptyState"
+          class="status-message status-message--empty hidden"
+          role="status"
+          aria-live="polite"
+        >
+          Keine Ergebnisse für Ihre Filterauswahl. Bitte passen Sie Ihre Eingabe an.
+        </div>
+
+        <aside
+          id="mobileTeaser"
+          class="mobile-teaser hidden"
+          aria-live="polite"
+          aria-label="Artikelvorschau"
+        ></aside>
+      </main>
+    </div>
+
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <script src="https://unpkg.com/leaflet.markercluster@1.5.3/dist/leaflet.markercluster.js"></script>
+    <script src="script.js"></script>
+  </body>
+</html>
